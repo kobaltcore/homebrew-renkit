@@ -1,35 +1,37 @@
 class Renkit < Formula
   desc "A collection of tools to help you organise and use Ren'Py instances from the command line."
   homepage "https://github.com/kobaltcore/renkit"
-  version "5.0.0"
+  version "6.0.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/kobaltcore/renkit/releases/download/v5.0.0/renkit-aarch64-apple-darwin.tar.xz"
-      sha256 "2f74441e85f8b85c324e771e8eb59c2d9310a0ef153d384b8c57c054d50598c4"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.0.0/renkit-aarch64-apple-darwin.tar.xz"
+      sha256 "beb236c0dd9d6f5fed33289a60e4bba4a35ff475752d4725bd8d6b586ace5884"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kobaltcore/renkit/releases/download/v5.0.0/renkit-x86_64-apple-darwin.tar.xz"
-      sha256 "29da68d94b4d0c35082964a3048bef7a12a8ea63aef966a196cfc30ca87259a2"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.0.0/renkit-x86_64-apple-darwin.tar.xz"
+      sha256 "4d85d1b54a8ba7da69c102f0d776ed5d48c40fd18a878f682d33bd27a988bc7a"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/kobaltcore/renkit/releases/download/v5.0.0/renkit-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "7f63e568aaefc962560552ea9e2df0393dc21b0f1d10c4556df5f0a53eae1aa0"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.0.0/renkit-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "1d4a9d32de26505f628d4fdf4ac1a7d6226e8463aca165d7f3424bcdae011e02"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kobaltcore/renkit/releases/download/v5.0.0/renkit-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "d209b97517cdb809d9d25b88f607d2ff27f913ada798c2cc2e910f0ef31b656d"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.0.0/renkit-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "fc1fa04b4d1a97588402c9cfca21bf90b7cd85c95ad63a60d1c5b16269e6d57c"
     end
   end
   depends_on "openjdk@21"
 
   BINARY_ALIASES = {
-    "aarch64-apple-darwin":      {},
-    "aarch64-unknown-linux-gnu": {},
-    "x86_64-apple-darwin":       {},
-    "x86_64-pc-windows-gnu":     {},
-    "x86_64-unknown-linux-gnu":  {},
+    "aarch64-apple-darwin":              {},
+    "aarch64-unknown-linux-gnu":         {},
+    "x86_64-apple-darwin":               {},
+    "x86_64-pc-windows-gnu":             {},
+    "x86_64-unknown-linux-gnu":          {},
+    "x86_64-unknown-linux-musl-dynamic": {},
+    "x86_64-unknown-linux-musl-static":  {},
   }.freeze
 
   def target_triple

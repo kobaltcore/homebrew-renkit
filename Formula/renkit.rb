@@ -1,25 +1,25 @@
 class Renkit < Formula
   desc "A collection of tools to help you organise and use Ren'Py instances from the command line."
   homepage "https://github.com/kobaltcore/renkit"
-  version "6.0.0"
+  version "6.1.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/kobaltcore/renkit/releases/download/v6.0.0/renkit-aarch64-apple-darwin.tar.xz"
-      sha256 "beb236c0dd9d6f5fed33289a60e4bba4a35ff475752d4725bd8d6b586ace5884"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.1.0/renkit-aarch64-apple-darwin.tar.xz"
+      sha256 "55a15137756a459f12cad5c9f4c5a05b275388c92911861f5b0197490d52fbfd"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kobaltcore/renkit/releases/download/v6.0.0/renkit-x86_64-apple-darwin.tar.xz"
-      sha256 "4d85d1b54a8ba7da69c102f0d776ed5d48c40fd18a878f682d33bd27a988bc7a"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.1.0/renkit-x86_64-apple-darwin.tar.xz"
+      sha256 "be9e8c1a1d2e7893b25b0204edb4525b01dc0e2a34d44bfc208b3c5731ee1c2b"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/kobaltcore/renkit/releases/download/v6.0.0/renkit-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "1d4a9d32de26505f628d4fdf4ac1a7d6226e8463aca165d7f3424bcdae011e02"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.1.0/renkit-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "08d93c6e6cc571f81d33e95e8df3031fbf6b39f7db546c0afe3c460f6997711f"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kobaltcore/renkit/releases/download/v6.0.0/renkit-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "fc1fa04b4d1a97588402c9cfca21bf90b7cd85c95ad63a60d1c5b16269e6d57c"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.1.0/renkit-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "09bcfc465c85ccd985e298dd4a943df1ddde895b68ee39ad2b7b7dda4c67c6b5"
     end
   end
   depends_on "openjdk@21"

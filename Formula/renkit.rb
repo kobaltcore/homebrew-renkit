@@ -1,25 +1,25 @@
 class Renkit < Formula
   desc "A collection of tools to help you organise and use Ren'Py instances from the command line."
   homepage "https://github.com/kobaltcore/renkit"
-  version "6.1.0"
+  version "6.2.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/kobaltcore/renkit/releases/download/v6.1.0/renkit-aarch64-apple-darwin.tar.xz"
-      sha256 "55a15137756a459f12cad5c9f4c5a05b275388c92911861f5b0197490d52fbfd"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.2.0/renkit-aarch64-apple-darwin.tar.xz"
+      sha256 "efb5a36366ed67c8f3c615a6c4d170ef17c301884700b0af0680724156b6c6a4"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kobaltcore/renkit/releases/download/v6.1.0/renkit-x86_64-apple-darwin.tar.xz"
-      sha256 "be9e8c1a1d2e7893b25b0204edb4525b01dc0e2a34d44bfc208b3c5731ee1c2b"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.2.0/renkit-x86_64-apple-darwin.tar.xz"
+      sha256 "abadf33cc4e00babd99f0719621e10c0196710e26209ba20d1f549e0d92fba90"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/kobaltcore/renkit/releases/download/v6.1.0/renkit-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "08d93c6e6cc571f81d33e95e8df3031fbf6b39f7db546c0afe3c460f6997711f"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.2.0/renkit-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "5802c93aeb879897020e3057f0979b2b31257ae05e754e6ae2256826eb3b0210"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kobaltcore/renkit/releases/download/v6.1.0/renkit-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "09bcfc465c85ccd985e298dd4a943df1ddde895b68ee39ad2b7b7dda4c67c6b5"
+      url "https://github.com/kobaltcore/renkit/releases/download/v6.2.0/renkit-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "c61630493fc85817683eb0648e990b093d077376ed3007f7c5382d9b74283593"
     end
   end
   depends_on "openjdk@21"
@@ -50,10 +50,18 @@ class Renkit < Formula
   end
 
   def install
-    bin.install "renconstruct", "renotize", "renutil" if OS.mac? && Hardware::CPU.arm?
-    bin.install "renconstruct", "renotize", "renutil" if OS.mac? && Hardware::CPU.intel?
-    bin.install "renconstruct", "renotize", "renutil" if OS.linux? && Hardware::CPU.arm?
-    bin.install "renconstruct", "renotize", "renutil" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "renconstruct", "renotize", "renutil"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "renconstruct", "renotize", "renutil"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "renconstruct", "renotize", "renutil"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "renconstruct", "renotize", "renutil"
+    end
 
     install_binary_aliases!
 
